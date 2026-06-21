@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Kinde — Manual do Produto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#0D1F38; --slate:#1C3554; --teal:#0C7C72; --amber:#D4891A;
+    --cream:#F7F3EC; --warm:#EDE8DF; --stone:#8A847A; --border:#E2DCD2;
+    --ink:#16263B; --green:#1A7A4A;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    font-family:'Instrument Sans',system-ui,-apple-system,sans-serif;
+    color:var(--ink); background:#fff; line-height:1.6; font-size:15px;
+  }
+  .page{ max-width:820px; margin:0 auto; padding:0 56px; }
+  h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,'Times New Roman',serif}
+
+  /* COVER */
+  .cover{
+    background:linear-gradient(160deg,var(--night) 0%,#0A1A30 55%,#091627 100%);
+    color:var(--cream); min-height:100vh; display:flex; flex-direction:column;
+    justify-content:center; padding:72px 56px; position:relative; overflow:hidden;
+  }
+  .cover::after{content:"";position:absolute;right:-160px;top:-160px;width:480px;height:480px;
+    border-radius:50%;background:radial-gradient(circle,rgba(212,137,26,.18),transparent 68%);}
+  .cover::before{content:"";position:absolute;left:-140px;bottom:-180px;width:460px;height:460px;
+    border-radius:50%;background:radial-gradient(circle,rgba(12,124,114,.16),transparent 70%);}
+  .brand{font-family:'Playfair Display',serif;font-size:58px;font-weight:600;letter-spacing:-1px;position:relative;z-index:1}
+  .brand .k{color:var(--amber)}
+  .tagline{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:rgba(247,243,236,.45);margin-top:6px;position:relative;z-index:1}
+  .cover-title{font-family:'Playfair Display',serif;font-size:40px;font-weight:500;line-height:1.15;margin-top:64px;max-width:14ch;position:relative;z-index:1}
+  .cover-sub{font-size:17px;color:rgba(247,243,236,.78);margin-top:20px;max-width:46ch;position:relative;z-index:1}
+  .cover-meta{margin-top:auto;padding-top:60px;font-size:12px;letter-spacing:1px;color:rgba(247,243,236,.4);text-transform:uppercase;position:relative;z-index:1}
+  .pill{display:inline-block;background:rgba(212,137,26,.16);border:1px solid rgba(212,137,26,.4);color:var(--amber);
+    padding:6px 14px;border-radius:100px;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-top:28px;position:relative;z-index:1}
+
+  section{padding:46px 0;border-top:1px solid var(--border)}
+  section:first-of-type{border-top:none}
+  .eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--amber);font-weight:600;margin-bottom:10px}
+  h2{font-size:28px;font-weight:600;color:var(--night);line-height:1.2;margin-bottom:8px}
+  h3{font-size:19px;font-weight:600;color:var(--slate);margin:26px 0 8px}
+  p{margin-bottom:14px}
+  .lead{font-size:17px;color:var(--slate)}
+  strong{color:var(--night);font-weight:600}
+  em{color:var(--teal);font-style:normal;font-weight:500}
+  a{color:var(--teal);text-decoration:none}
+
+  ul{margin:0 0 16px 0;padding:0;list-style:none}
+  ul li{position:relative;padding-left:24px;margin-bottom:9px}
+  ul li::before{content:"";position:absolute;left:4px;top:10px;width:6px;height:6px;border-radius:50%;background:var(--amber)}
+
+  .quote{border-left:3px solid var(--amber);background:var(--cream);padding:16px 22px;border-radius:0 8px 8px 0;margin:18px 0;color:var(--slate);font-size:15px}
+  .card{background:var(--cream);border:1px solid var(--border);border-radius:12px;padding:24px 26px;margin:16px 0}
+  .card h3{margin-top:0}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .notbox{background:#FBF4EC;border:1px solid #EAD9C2;border-radius:12px;padding:20px 24px;margin:18px 0}
+  .notbox ul li::before{background:var(--slate)}
+
+  .steps{counter-reset:step;margin-top:18px}
+  .step{position:relative;padding-left:52px;margin-bottom:20px}
+  .step::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:-2px;
+    width:34px;height:34px;border-radius:50%;background:var(--night);color:var(--cream);
+    display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px}
+  .step h3{margin:0 0 4px}
+
+  .chat{background:#ECE5DB;border-radius:14px;padding:18px;margin:16px 0}
+  .bubble{background:#fff;border-radius:12px 12px 12px 4px;padding:10px 14px;margin-bottom:8px;max-width:80%;font-size:14px;box-shadow:0 1px 2px rgba(13,31,56,.06)}
+  .bubble.me{background:#DCF8C6;margin-left:auto;border-radius:12px 12px 4px 12px}
+  .bubble:last-child{margin-bottom:0}
+
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+  th{background:var(--night);color:var(--cream);font-weight:600;font-size:12px;letter-spacing:.5px}
+  td:first-child{font-weight:600;color:var(--teal);white-space:nowrap}
+  tr:nth-child(even) td{background:var(--cream)}
+
+  .check li::before{content:"";position:absolute;left:0;top:2px;width:16px;height:16px;border:2px solid var(--amber);border-radius:4px;background:transparent}
+  .check li{padding-left:28px}
+  .day-label{display:inline-block;background:var(--teal);color:#fff;font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:4px 12px;border-radius:6px;margin:18px 0 6px;font-weight:600}
+
+  .principles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .principle{background:var(--night);color:var(--cream);border-radius:10px;padding:16px 18px;font-size:14px}
+  .principle b{color:var(--amber);display:block;margin-bottom:3px;font-size:13px;letter-spacing:.5px;text-transform:uppercase}
+
+  .footer{background:var(--night);color:rgba(247,243,236,.8);padding:44px 56px;text-align:center}
+  .footer .brand{font-size:30px}
+  .footer p{color:rgba(247,243,236,.55);font-size:13px;margin-top:10px}
+  .ph{background:#FFF3D6;border:1px dashed var(--amber);border-radius:6px;padding:1px 8px;color:#9A6A12;font-size:.92em;font-weight:600}
+
+  @page{size:A4;margin:0}
+  @media print{
+    body{font-size:12.5px}
+    .page{max-width:none;padding:0 22mm}
+    .cover{min-height:297mm;padding:30mm 22mm}
+    .brand{font-size:50px}.cover-title{font-size:34px}
+    section{padding:30px 0;break-inside:avoid}
+    .card,.notbox,.chat,.step,table,.principle{break-inside:avoid}
+    h2,h3{break-after:avoid}
+    .footer{padding:34px 22mm}
+    a{color:var(--teal)}
+  }
+  @media (max-width:640px){
+    .page{padding:0 24px}.cover{padding:48px 24px}
+    .grid,.principles{grid-template-columns:1fr}
+    .brand{font-size:46px}.cover-title{font-size:32px}
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div>
+    <div class="brand"><span class="k">K</span>inde</div>
+    <div class="tagline">beside every family</div>
+  </div>
+  <div class="cover-title">Seu copiloto de maternidade e paternidade, no WhatsApp.</div>
+  <p class="cover-sub">Um guia para conhecer o Kinde, começar em dois minutos e acompanhar o dia a dia do seu bebê com tranquilidade.</p>
+  <span class="pill">Manual do Produto · Edição de teste</span>
+  <div class="cover-meta">Versão 1.0 · Junho de 2026 · Documento para teste e avaliação</div>
+</div>
+
+<div class="page">
+
+  <section>
+    <div class="eyebrow">Para quem é este manual</div>
+    <h2>Bem-vindo(a) ao Kinde</h2>
+    <p class="lead">Você foi convidado(a) a testar o Kinde antes do lançamento. Este guia tem dois objetivos:</p>
+    <ul>
+      <li><strong>Usar na prática</strong> — começar em 2 minutos e explorar o produto com seu bebê de verdade.</li>
+      <li><strong>Avaliar o produto</strong> — entender a proposta, o que já está pronto e para onde vamos.</li>
+    </ul>
+    <p>Sinta-se à vontade para anotar o que gostou, o que confundiu e o que faltou. Seu retorno é o que mais nos ajuda nesta fase.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">01 · O que é o Kinde</div>
+    <h2>Um copiloto familiar com IA</h2>
+    <p>O Kinde foi feito para mães e pais — especialmente os de primeira viagem. Ele vive <strong>dentro do WhatsApp</strong>: não tem app para baixar, não tem senha para lembrar. Você conversa como conversaria com alguém de confiança.</p>
+    <div class="grid">
+      <div class="card"><h3>Escuta</h3>O dia a dia do bebê — sono, mamadas, fraldas, saúde, vacinas e marcos — do jeito que você conta, em linguagem natural.</div>
+      <div class="card"><h3>Lembra</h3>Constrói o histórico do seu bebê ao longo do tempo, para que você nunca precise repetir nada.</div>
+      <div class="card"><h3>Acolhe</h3>Com um tom humano e sereno, principalmente nas madrugadas mais difíceis.</div>
+      <div class="card"><h3>Organiza</h3>Painéis e relatórios claros, prontos para você levar ao pediatra.</div>
+    </div>
+    <div class="quote">O sono é o coração do Kinde. É onde a maioria das famílias mais sofre — e onde o produto mais se dedica a ajudar.</div>
+
+    <h3>O que o Kinde não é (e nunca será)</h3>
+    <div class="notbox">
+      <ul>
+        <li><strong>Não é telemedicina</strong> e não substitui seu médico. Não diagnostica, não prescreve, não dá laudo.</li>
+        <li><strong>Não é terapia.</strong> Diante de sinais de risco, ele acolhe e encaminha para canais de apoio profissionais.</li>
+        <li>É um <strong>apoio informativo e organizacional</strong> — um copiloto, não o piloto. As decisões de saúde continuam com você e com os profissionais que cuidam da sua família.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">02 · Como começar</div>
+    <h2>Pronto em 2 minutos</h2>
+    <div class="steps">
+      <div class="step"><h3>Salve o contato do Kinde</h3>Adicione na sua agenda o número: <span class="ph">[NÚMERO DE WHATSAPP DO KINDE]</span></div>
+      <div class="step"><h3>Mande qualquer mensagem</h3>Um simples “oi” já basta para começar.</div>
+      <div class="step"><h3>Responda algumas perguntas rápidas</h3>O Kinde vai te conhecer: se você é mãe ou pai, seu nome e o do bebê, a data de nascimento (ou a data provável do parto, se estiver grávida) e como têm sido o sono e o seu bem-estar.</div>
+      <div class="step"><h3>Autorize o uso dos dados</h3>Logo no começo há uma pergunta de consentimento (exigência da LGPD). Basta aceitar para continuar.</div>
+    </div>
+    <div class="quote">💡 <strong>Está grávida?</strong> O Kinde também acompanha a gestação — pré-natal, enjoo, sinais de alerta — e migra sozinho para o modo “bebê” depois que o nenê nasce.</div>
+  </section>
+
+  <section>
+    <div class="eyebrow">03 · O que você pode fazer</div>
+    <h2>Conversando, simples assim</h2>
+
+    <h3>Registrar o dia a dia — do seu jeito</h3>
+    <p>Sem botões nem formulários. Escreva como falaria:</p>
+    <div class="chat">
+      <div class="bubble me">Dormiu 14h, acordou 15h30</div>
+      <div class="bubble me">Mamou no peito esquerdo agora</div>
+      <div class="bubble me">Tomou 120ml de fórmula</div>
+      <div class="bubble">Anotado! 💛 Essa soneca da tarde durou 1h30 — bom sinal pra essa idade.</div>
+    </div>
+    <p>O Kinde entende, registra e usa essas informações para te dar respostas cada vez mais personalizadas.</p>
+
+    <h3>Perguntar e pedir orientação</h3>
+    <p>Pergunte o que quiser sobre a fase do seu bebê:</p>
+    <ul>
+      <li><em>“Quantas sonecas é normal pra 4 meses?”</em></li>
+      <li><em>“Como funciona a regressão do sono dos 4 meses?”</em></li>
+      <li><em>“Posso começar a introdução alimentar?”</em></li>
+      <li><em>“Quais vacinas vêm agora?”</em></li>
+      <li><em>“Tô exausta, não sei mais o que fazer.”</em></li>
+    </ul>
+
+    <h3>Sono — o coração do Kinde</h3>
+    <ul>
+      <li>Monta uma <strong>leitura da rotina de sono</strong> a partir do que você registra.</li>
+      <li>Faz um <strong>check-in pela manhã</strong> para entender como foi a noite.</li>
+      <li>Ajuda a enxergar padrões — janelas de sono, sonecas, despertares — ao longo das semanas.</li>
+    </ul>
+    <p>Sugestões sobre horário de dormir são sempre <strong>propostas para você confirmar</strong>. O Kinde nunca muda a rotina por conta própria.</p>
+
+    <h3>Painel da Família</h3>
+    <p>A qualquer momento, peça <em>“manda o link do meu painel”</em>. O Kinde envia um painel com:</p>
+    <div class="grid">
+      <div class="card">📊 <strong>Histórico de sono</strong> organizado por dia e semana.</div>
+      <div class="card">📈 <strong>Curva de crescimento</strong> no padrão da OMS (0–60 meses).</div>
+      <div class="card">💉 <strong>Calendário de vacinas</strong> baseado na Sociedade Brasileira de Pediatria.</div>
+      <div class="card">🌱 <strong>Marcos de desenvolvimento</strong> da fase atual.</div>
+      <div class="card">📖 <strong>O “Livro do Bebê”</strong> — uma linha do tempo dos momentos registrados.</div>
+      <div class="card">🩺 <strong>Relatório para o pediatra</strong>, pronto para levar à consulta.</div>
+    </div>
+
+    <h3>Modo Casal — usar a dois</h3>
+    <div class="steps">
+      <div class="step"><h3>Você ativa</h3>Manda <em>“modo casal”</em> ou <em>“convidar parceiro”</em>.</div>
+      <div class="step"><h3>Compartilha o convite</h3>O Kinde gera um link (válido por 30 dias) para você enviar ao parceiro(a).</div>
+      <div class="step"><h3>O parceiro aceita</h3>Abre o link, confirma o WhatsApp e autoriza o uso dos dados.</div>
+      <div class="step"><h3>Vocês acompanham juntos</h3>Os dois passam a ver o mesmo painel, alternando entre as visões Juntos / Pai / Mãe.</div>
+    </div>
+    <div class="quote">🔔 <strong>Em breve:</strong> avisos automáticos entre o casal (ex.: um registra um despertar noturno e o outro fica sabendo). Esse recurso está em validação e ainda não está ligado nesta fase de testes.</div>
+
+    <h3>Bem-estar materno</h3>
+    <p>O pós-parto é intenso, e o Kinde olha para isso. Ele pode oferecer, de forma gentil e opcional, uma <strong>triagem de bem-estar</strong>. É sempre uma sugestão — você decide se quer responder — e é <strong>gratuita</strong>.</p>
+
+    <h3>Comandos úteis</h3>
+    <table>
+      <thead><tr><th>Você escreve</th><th>O que acontece</th></tr></thead>
+      <tbody>
+        <tr><td>“meu painel” / “manda o link”</td><td>Recebe o link do painel da família</td></tr>
+        <tr><td>“modo casal” / “convidar parceiro”</td><td>Gera o convite para o parceiro(a)</td></tr>
+        <tr><td>“desfazer”</td><td>Apaga o último registro de sono (com confirmação)</td></tr>
+        <tr><td>“configurar notificações”</td><td>Ajusta como você quer ser avisado(a)</td></tr>
+        <tr><td>“meus dados”</td><td>Acessa e gerencia seus dados (LGPD)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <div class="eyebrow">04 · Roteiro sugerido</div>
+    <h2>Como aproveitar o seu teste</h2>
+    <p>Para conhecer o produto de verdade, sugerimos explorar ao longo de alguns dias:</p>
+
+    <div class="day-label">Dia 1 — Conhecer</div>
+    <ul class="check">
+      <li>Fazer o cadastro inicial conversando normalmente.</li>
+      <li>Registrar 2–3 acontecimentos do dia (uma soneca, uma mamada, uma troca).</li>
+      <li>Fazer uma pergunta sobre a fase do bebê.</li>
+    </ul>
+
+    <div class="day-label">Dia 2 — Rotina</div>
+    <ul class="check">
+      <li>Responder ao check-in da manhã sobre a noite.</li>
+      <li>Registrar o sono ao longo do dia.</li>
+      <li>Pedir o link do painel e explorar.</li>
+    </ul>
+
+    <div class="day-label">Dia 3 — Ir mais fundo</div>
+    <ul class="check">
+      <li>Convidar o parceiro(a) (modo casal).</li>
+      <li>Pedir o relatório para o pediatra / ver a curva de crescimento.</li>
+      <li>Testar o comando “desfazer” depois de um registro.</li>
+    </ul>
+    <div class="quote">Anote enquanto usa: <strong>o que foi intuitivo? o que travou? o que você sentiu falta?</strong></div>
+  </section>
+
+  <section>
+    <div class="eyebrow">05 · Segurança e privacidade</div>
+    <h2>Cuidado em primeiro lugar</h2>
+    <h3>Segurança sempre tem prioridade</h3>
+    <p>O Kinde tem uma camada de proteção que vem antes de tudo: diante de qualquer sinal de emergência ou risco — para o bebê ou para você — ele orienta a procurar ajuda imediata e indica canais oficiais, como <strong>SAMU 192</strong> e <strong>CVV 188</strong>.</p>
+    <h3>Seus dados são seus (LGPD)</h3>
+    <ul>
+      <li>O uso dos dados é <strong>autorizado por você</strong>, de forma explícita, logo no início.</li>
+      <li>Você pode, a qualquer momento, <strong>acessar, corrigir, exportar ou apagar</strong> seus dados.</li>
+      <li>Para apagar tudo, basta solicitar pelo WhatsApp (com uma confirmação de segurança) ou pela página de privacidade.</li>
+      <li>Dados de saúde do bebê são tratados como <strong>sensíveis</strong> e protegidos como tal.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="eyebrow">06 · Visão de produto</div>
+    <h2>Onde o Kinde está hoje</h2>
+    <p class="lead">Um resumo honesto do estágio atual, para quem avalia o Kinde mais de perto.</p>
+
+    <h3>O problema</h3>
+    <p>A chegada de um filho é um dos momentos mais intensos e desinformados da vida adulta. Mãe e pai de primeira viagem enfrentam sono fragmentado, dúvidas constantes e uma enxurrada de conteúdo genérico e contraditório — quase sempre de madrugada, com o celular na mão.</p>
+
+    <h3>A abordagem</h3>
+    <p>Em vez de mais um app para baixar, o Kinde está <strong>onde a família já está: no WhatsApp</strong>. Ele une acolhimento (tom humano), memória longitudinal (lembra de tudo) e orientação responsável (nunca prescreve, nunca diagnostica). O sono é a porta de entrada — a dor mais aguda e frequente.</p>
+
+    <h3>O que já está construído e funcionando</h3>
+    <ul>
+      <li>Copiloto conversacional no WhatsApp com especialistas em sono, alimentação, saúde, desenvolvimento, rotina e bem-estar materno.</li>
+      <li>Registro em linguagem natural com memória de longo prazo do bebê.</li>
+      <li>Acompanhamento de sono com check-in diário.</li>
+      <li>Painel da família com curva de crescimento (OMS), calendário vacinal (SBP), marcos e relatório para o pediatra.</li>
+      <li>Modo casal com painel compartilhado.</li>
+      <li>Camada de segurança e conformidade com a LGPD.</li>
+      <li>Acompanhamento de gestação com transição automática para o pós-parto.</li>
+    </ul>
+
+    <h3>Em desenvolvimento</h3>
+    <ul>
+      <li>Ajuste automático e personalizado do plano de sono (em piloto).</li>
+      <li>Avisos inteligentes entre o casal.</li>
+      <li>Versão para profissionais — consultoras de sono e pediatras — acompanharem suas famílias.</li>
+      <li>Modelo de assinatura (hoje <strong>gratuito</strong> durante a fase de testes).</li>
+    </ul>
+
+    <h3>Princípios inegociáveis</h3>
+    <div class="principles">
+      <div class="principle"><b>Segurança</b>Acima de qualquer outra coisa, sempre.</div>
+      <div class="principle"><b>Profissional</b>Nunca substituir médico, terapeuta ou consultor.</div>
+      <div class="principle"><b>Transparência</b>Deixar claro que é uma IA.</div>
+      <div class="principle"><b>Privacidade</b>Os dados da família pertencem à família.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">07 · Suporte e feedback</div>
+    <h2>Estamos por perto</h2>
+    <ul>
+      <li><strong>Dúvidas durante o teste?</strong> É só perguntar ao próprio Kinde no WhatsApp.</li>
+      <li><strong>Feedback sobre o produto?</strong> Fale diretamente com <span class="ph">[SEU NOME / CONTATO]</span>.</li>
+    </ul>
+  </section>
+
+</div>
+
+<div class="footer">
+  <div class="brand"><span class="k" style="color:var(--amber)">K</span>inde</div>
+  <p>Obrigado por testar o Kinde. Cada conversa nesta fase ajuda a construir algo que vai estar ao lado de milhares de famílias nos momentos que mais importam. 💛</p>
+  <p style="margin-top:18px;letter-spacing:3px;text-transform:uppercase;font-size:11px">beside every family</p>
+</div>
+
+</body>
+</html>
